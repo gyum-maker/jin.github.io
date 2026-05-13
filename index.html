@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎤 입덕직캠 프롬프트</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #ff4fa3;
+    --purple: #a855f7;
+    --cyan: #22d3ee;
+    --dark: #0a0010;
+    --card: #120020;
+    --border: rgba(255,79,163,0.25);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    color: #fff;
+    font-family: 'Noto Sans KR', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* 배경 그라디언트 오브 */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -200px; left: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(168,85,247,0.18) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -150px; right: -150px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(255,79,163,0.15) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+
+  .wrap { position: relative; z-index: 1; max-width: 780px; margin: 0 auto; padding: 0 20px 80px; }
+
+  /* 헤더 */
+  header {
+    text-align: center;
+    padding: 60px 0 40px;
+  }
+  .badge-top {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+  }
+  header h1 {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: clamp(32px, 8vw, 58px);
+    line-height: 1.1;
+    background: linear-gradient(135deg, #fff 0%, var(--pink) 50%, var(--cyan) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 14px;
+  }
+  header p {
+    color: rgba(255,255,255,0.55);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  header p strong { color: var(--pink); font-weight: 700; }
+
+  /* 사용법 배너 */
+  .how-to {
+    background: linear-gradient(135deg, rgba(255,79,163,0.12), rgba(168,85,247,0.12));
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px 24px;
+    margin-bottom: 40px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .how-to .icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+  .how-to-text strong { color: #fff; font-size: 14px; font-weight: 700; display: block; margin-bottom: 6px; }
+  .how-to-text p { color: rgba(255,255,255,0.6); font-size: 13.5px; line-height: 1.7; }
+  .how-to-text p b { color: var(--cyan); font-weight: 600; }
+
+  /* 프롬프트 카드 */
+  .prompt-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    margin-bottom: 28px;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .prompt-card:hover { border-color: rgba(255,79,163,0.6); }
+
+  .card-header {
+    padding: 22px 26px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .num {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .card-header-text h2 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 3px;
+  }
+  .card-header-text span {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .card-body { padding: 20px 26px 24px; }
+
+  /* 수정 안내 태그 */
+  .edit-guide {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .tag {
+    background: rgba(34,211,238,0.1);
+    border: 1px solid rgba(34,211,238,0.3);
+    color: var(--cyan);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+  .tag.pink {
+    background: rgba(255,79,163,0.1);
+    border-color: rgba(255,79,163,0.3);
+    color: var(--pink);
+  }
+
+  /* 프롬프트 박스 */
+  .prompt-box {
+    background: #080010;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 18px;
+    position: relative;
+    margin-bottom: 14px;
+  }
+  .prompt-box pre {
+    font-family: 'Noto Sans KR', monospace;
+    font-size: 12.5px;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.75);
+    white-space: pre-wrap;
+    word-break: break-all;
+    max-height: 300px;
+    overflow-y: auto;
+  }
+  .prompt-box pre::-webkit-scrollbar { width: 4px; }
+  .prompt-box pre::-webkit-scrollbar-thumb { background: rgba(255,79,163,0.4); border-radius: 4px; }
+
+  .copy-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    border: none;
+    color: #fff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s;
+    margin-top: 4px;
+  }
+  .copy-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+  .copy-btn:active { transform: translateY(0); }
+  .copy-btn.copied {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+  }
+
+  /* 주의사항 */
+  .note {
+    background: rgba(255,79,163,0.07);
+    border-left: 3px solid var(--pink);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 16px;
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.65;
+    margin-top: 14px;
+  }
+  .note strong { color: var(--pink); }
+
+  /* footer */
+  footer {
+    text-align: center;
+    padding: 30px 0 0;
+    color: rgba(255,255,255,0.2);
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  @media (max-width: 480px) {
+    .card-body { padding: 16px 18px 20px; }
+    .card-header { padding: 18px 18px 14px; }
+    .how-to { padding: 16px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="badge-top">✨ ChatGPT 프롬프트 모음</div>
+    <h1>입덕직캠<br>프롬프트</h1>
+    <p>내 사진으로 <strong>K-pop 입덕직캠 썸네일</strong> 만들기<br>챗GPT에 사진과 함께 붙여넣기 하면 끝!</p>
+  </header>
+
+  <div class="how-to">
+    <div class="icon">💡</div>
+    <div class="how-to-text">
+      <strong>사용 방법</strong>
+      <p>
+        1. 아래에서 원하는 프롬프트의 <b>복사 버튼</b>을 누르세요<br>
+        2. <b>ChatGPT</b>에 접속해서 <b>본인 사진</b>을 첨부하세요<br>
+        3. 복사한 프롬프트를 붙여넣고 전송하면 완성! 🎉<br>
+        4. 이름/그룹명을 넣고 싶다면 <b>AUTO 부분만 수정</b>하세요
+      </p>
+    </div>
+  </div>
+
+  <!-- 프롬프트 1 -->
+  <div class="prompt-card">
+    <div class="card-header">
+      <div class="num">1</div>
+      <div class="card-header-text">
+        <h2>엠넷(엠카) 입덕직캠 — 고정 버전</h2>
+        <span>M2 배지 고정 · 엠넷/엠카 스타일</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="edit-guide">
+        <span class="tag pink">GROUP_NAME → 그룹명 입력</span>
+        <span class="tag pink">MEMBER_NAME → 본인 이름 입력</span>
+        <span class="tag">AUTO = 랜덤 자동 생성</span>
+      </div>
+      <div class="prompt-box">
+        <pre id="prompt1">[EDITABLE FIELDS — MODIFY HERE IF NEEDED]
+[GROUP_NAME: AUTO]
+[MEMBER_NAME: AUTO]
+[TOP_RIGHT_BADGE_TEXT: M2]
+
+Use the uploaded portrait as a reference for the subject's overall vibe and impression.
+
+Create a high-quality K-pop music show fancam thumbnail in a horizontal 16:9 format.
+
+Main objective:
+- The final image must closely follow the visual layout structure of a typical K-pop fancam thumbnail.
+- The layout of the text and graphic elements should remain consistent and fixed.
+- The person should appear as the clear main subject in a large close-up composition.
+- The overall image should feel like a bright, polished, highly clickable YouTube music show thumbnail.
+
+Editable field rules:
+- If [GROUP_NAME] is filled, use it exactly.
+- If [GROUP_NAME] is blank or AUTO, automatically generate a natural and stylish K-pop group name.
+- If [MEMBER_NAME] is filled, use it exactly.
+- If [MEMBER_NAME] is blank or AUTO, automatically generate a natural and stylish member name.
+- If [TOP_RIGHT_BADGE_TEXT] is filled, use it exactly inside the top-right badge.
+- If [TOP_RIGHT_BADGE_TEXT] is blank or AUTO, use "M2".
+
+Automatic rules:
+- The bottom-left label text must always be "입덕직캠".
+- The video duration in the bottom-right corner should be automatically generated as a natural random time between 3:00 and 5:00.
+- The stage concept, lighting, and facial expression should be automatically chosen based on the subject's vibe.
+
+Subject depiction:
+- Use the uploaded portrait as a vibe and appearance reference, not as a strict one-to-one copy target.
+- Preserve the overall impression, face shape, eyes, hairstyle, and soft identity cues.
+- Reinterpret the subject as a K-pop idol in a music show close-up thumbnail.
+- The face must be the strongest focal point in the frame.
+
+Composition:
+- Horizontal 16:9 thumbnail.
+- Tight close-up or upper-body close-up.
+- The subject should occupy most of the frame.
+- The face should be centered or slightly right-centered, leaving clean text space on the left side.
+- The subject's expression should be vivid, attractive, and thumbnail-friendly.
+
+Stage mood:
+- Make it look like a real K-pop stage performance moment.
+- Use glamorous concert lighting, LED background glow, and vivid stage colors.
+- Preferred lighting colors may include pink, purple, blue, cyan, or neon tones.
+- Background should support the idol but not overpower the face.
+
+Styling:
+- K-pop stage outfit styling.
+- A headset microphone or in-ear monitor may be included naturally.
+- Hair, makeup, and styling should feel polished, modern, and performance-ready.
+
+STRICT GRAPHIC LAYOUT RULES:
+The thumbnail must use a fixed, repeatable broadcast-style layout.
+
+1) Top-right badge:
+- Place a pink angular corner badge in the top-right corner.
+- The badge should sit tightly inside the upper-right corner with a small margin.
+- Put [TOP_RIGHT_BADGE_TEXT] inside the badge.
+- The text should be bold, white, clean, and clearly readable.
+- The badge should visually resemble a broadcast/music-show corner mark.
+- Keep this badge small to medium in size, not too dominant.
+
+2) Bottom-left label:
+- Place a small "입덕직캠" label in the lower-left area.
+- It should appear above the group name and member name.
+- Use a compact rectangular or speech-bubble style box.
+- The box should be white and blue or similar high-contrast broadcast styling.
+- The label should be small but crisp and immediately readable.
+
+3) Group name:
+- Place [GROUP_NAME] directly below the "입덕직캠" label.
+- Align it to the left edge of the label block.
+- The group name should be medium-sized, bold, and white.
+- It should be clearly readable but smaller than the member name.
+
+4) Member name:
+- Place [MEMBER_NAME] directly below the group name.
+- Align it with the left-side text stack.
+- This must be the largest text element in the thumbnail.
+- Use bold white Korean typography with strong readability.
+- The member name should dominate the lower-left text hierarchy.
+
+5) Bottom-right duration:
+- Place the time-duration box in the bottom-right corner.
+- Use a small rounded black rectangle with white time text.
+- The time should look like a typical YouTube duration marker.
+- Keep it compact and neatly aligned to the lower-right edge.
+
+Text hierarchy:
+- Largest text: [MEMBER_NAME]
+- Medium text: [GROUP_NAME]
+- Small label text: "입덕직캠"
+- Small badge text: [TOP_RIGHT_BADGE_TEXT]
+- Small duration text: random time between 3:00 and 5:00
+
+Typography style:
+- All Korean text must be accurate, natural, and highly readable.
+- Use bold, clean, broadcast-style typography.
+- The member name should be especially thick and visually powerful.
+- The layout should feel polished and consistent, as if taken from a real music-show thumbnail template.
+
+Visual direction:
+- Bright, sharp, saturated, broadcast-style image
+- Highly clickable K-pop thumbnail energy
+- Strong face focus
+- Clean and consistent placement of graphic elements
+- Realistic but polished idol-performance mood
+
+Negative prompt:
+low quality, blurry image, distorted face, incorrect Korean text, unreadable typography, messy layout, misplaced graphic elements, weak thumbnail composition, face too small, cluttered background, sloppy badge placement, inaccurate duration box, awkward text alignment, poor broadcast UI styling</pre>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt('prompt1', this)">
+        <span>📋</span> 프롬프트 복사하기
+      </button>
+      <div class="note"><strong>✏️ 수정 팁:</strong> 맨 위 GROUP_NAME: AUTO → 원하는 그룹명, MEMBER_NAME: AUTO → 본인 이름으로 바꾸면 돼요. 그냥 두면 랜덤 생성!</div>
+    </div>
+  </div>
+
+  <!-- 프롬프트 2 -->
+  <div class="prompt-card">
+    <div class="card-header">
+      <div class="num">2</div>
+      <div class="card-header-text">
+        <h2>입덕직캠 수정 가능 버전</h2>
+        <span>우측 상단 배지 텍스트 직접 설정 가능</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="edit-guide">
+        <span class="tag pink">GROUP_NAME → 그룹명</span>
+        <span class="tag pink">MEMBER_NAME → 본인 이름</span>
+        <span class="tag pink">TOP_RIGHT_BADGE → 우측 상단 텍스트</span>
+        <span class="tag">AUTO = 랜덤 · OFF = 표시 안 함</span>
+      </div>
+      <div class="prompt-box">
+        <pre id="prompt2">[EDITABLE FIELDS — MODIFY HERE IF NEEDED]
+[GROUP_NAME: AUTO]
+[MEMBER_NAME: AUTO]
+[TOP_RIGHT_BADGE: AUTO]
+
+Use the uploaded portrait as a reference for the subject's overall vibe and impression.
+
+Based on the uploaded person, create a high-quality image that looks like a K-POP music show fancam thumbnail.
+
+Core goals:
+- A horizontal 16:9 image that looks like a real YouTube music show thumbnail
+- A close-up composition where the person appears large in frame, centered or slightly off-center
+- Overall feeling of an idol fancam, stage thumbnail, or broadcast clip
+- Bright, sharp broadcast-style visuals with strong colors and an eye-catching thumbnail design
+
+Editable field rules:
+- If [GROUP_NAME] is filled, use it exactly as written.
+- If [GROUP_NAME] is blank or AUTO, automatically generate a natural and stylish group-name-like text that fits the overall vibe.
+- If [MEMBER_NAME] is filled, use it exactly as written.
+- If [MEMBER_NAME] is blank or AUTO, automatically generate a natural and stylish member name that fits the subject's vibe.
+- If [TOP_RIGHT_BADGE] is AUTO, automatically generate a short broadcast-style phrase for the top-right badge that fits the overall thumbnail mood.
+- If [TOP_RIGHT_BADGE] is manually filled, display that exact text inside the top-right badge.
+- If [TOP_RIGHT_BADGE] is OFF, do not display any top-right badge text.
+
+Automatic rules:
+- The bottom-left label text is always fixed as "입덕직캠".
+- The video duration shown in the bottom-right corner should be automatically generated as a natural random time between 3:00 and 5:00.
+- The stage concept and lighting tone should be automatically selected based on the subject's facial vibe, expression, hairstyle, and overall mood.
+- The facial expression and gaze should also be automatically chosen in the way that best suits the subject and works well for a thumbnail.
+
+Subject depiction:
+- The uploaded photo is not meant to be copied exactly. Use it as a reference for the person's overall impression and vibe.
+- Naturally reflect the original face shape, eyes, hairstyle, and general mood, but reinterpret the subject to look sharper, more attractive, and more suitable for a close-up idol stage thumbnail.
+- Stage makeup, lighting, hair texture, and skin rendering should feel polished like a broadcast visual, but should not look overly artificial.
+- The subject must be the visual focal point of the image, and the face and expression should be the first thing viewers notice.
+
+Composition:
+- Horizontal 16:9 thumbnail
+- Face-centered close-up or upper-body framing
+- The subject should occupy a large portion of the frame
+- The gaze may face directly toward the camera or slightly off to the side
+- Because this is a thumbnail, the facial expression and eye contact must feel vivid and impactful
+
+Expression:
+- Use an impactful expression suitable for a thumbnail
+- Examples: wink, chic expression, dreamy gaze, slight pout, intense stage expression, cute but confident expression
+- However, without needing a separate user input, automatically choose the expression that feels most natural and best suited to the subject's vibe.
+
+Stage style:
+- Make it look like a real scene from a K-POP music show stage
+- Use glamorous stage lighting, colored lights, LED backgrounds, and a concert-performance atmosphere
+- The background may be slightly blurred or simplified to make the subject stand out more clearly
+- Lighting colors may include strong stage tones such as pink, purple, blue, cyan, or neon red
+- The stage concept should be chosen automatically based on the subject's vibe
+
+Styling:
+- K-POP stage outfit feel
+- A headset microphone or in-ear monitor may be naturally included
+- The styling should feel polished and look like a real broadcast-stage visual
+- Facial features, hair, and outfit details should be emphasized more than excessive props
+
+Thumbnail graphic elements:
+- Add a small badge/label box in the bottom-left corner
+- The label text inside it must always be "입덕직캠"
+- Place [GROUP_NAME] below or next to it
+- Use [MEMBER_NAME] as the largest and most prominent main text
+- The text should be bold, crisp, and easy to read like a real broadcast thumbnail
+- Add a colored corner badge in the top-right corner
+- If [TOP_RIGHT_BADGE] is AUTO, generate a suitable broadcast-style badge phrase
+- If [TOP_RIGHT_BADGE] is manually filled, use that text exactly
+- If [TOP_RIGHT_BADGE] is OFF, do not display any top-right text
+- Add a video-duration box in the bottom-right corner showing a random time between 3:00 and 5:00
+
+Text style:
+- Korean text must be accurate, natural, and easy to read
+- The main member name should be large and bold
+- The group name should be medium-sized
+- The overall typography should feel like a real music show clip thumbnail
+
+Visual direction:
+- Strong attention-grabbing effect like a real YouTube thumbnail
+- The subject is the most important element, and the graphics should support that
+- Sharpness, high saturation, bright lighting, and smooth broadcast-style visuals
+
+Negative prompt:
+low quality, blurry, distorted face, anatomical errors, overly composited look, unnatural expression, awkward hands, unreadable text, incorrect Korean text, messy background, cluttered composition, weak colors, framing where the face appears too small, direct copying of real brand logos, sloppy broadcast UI</pre>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt('prompt2', this)">
+        <span>📋</span> 프롬프트 복사하기
+      </button>
+      <div class="note"><strong>✏️ 수정 팁:</strong> TOP_RIGHT_BADGE에 원하는 텍스트(예: M2, Mnet, My Stage 등)를 넣거나, OFF로 설정하면 배지가 사라져요!</div>
+    </div>
+  </div>
+
+  <!-- 프롬프트 3 -->
+  <div class="prompt-card">
+    <div class="card-header">
+      <div class="num">3</div>
+      <div class="card-header-text">
+        <h2>입덕직캠 영상 만들기</h2>
+        <span>Kling AI / Seedance / Grok 용 — 무대 엔딩 영상</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="edit-guide">
+        <span class="tag">Kling AI 추천</span>
+        <span class="tag">Seedance 2.0 가능</span>
+        <span class="tag">Grok 가능</span>
+      </div>
+      <div class="prompt-box">
+        <pre id="prompt3">Use the uploaded image as the main reference.
+
+Create a realistic K-pop music show ending fairy shot.
+The female idol is on a live stage right after finishing a performance, looking directly into the camera in a close-up broadcast-style shot.
+She holds a natural ending pose with a soft, charming, and confident expression.
+
+She performs one subtle and natural ending gesture, chosen freely like a real idol ending fairy moment.
+Possible gestures include: a small wave near her face, a gentle finger heart, a V sign, lightly touching her cheek, softly brushing or tucking her hair, placing one hand near her lips, or a small playful pose with one hand slightly raised.
+Only one or two minimal gestures should appear naturally, not all at once.
+The movement should feel elegant, realistic, and slightly varied, as if each take captures a different ending pose.
+
+She softly blinks, slightly tilts her head, keeps gentle eye contact with the camera, and gives a small natural smile.
+Her breathing is subtly visible through slight shoulder and chest movement after performing.
+Her hair moves naturally in a light stage breeze.
+
+The camera is a smooth and steady close-up fancam shot with a slight slow zoom-in.
+Bright purple, pink, and blue LED stage lights glow in the background with soft bokeh.
+High-quality music show broadcast look, realistic skin texture, glossy stage makeup, cinematic lighting, sharp focus on face.
+
+Keep the person's face, hairstyle, outfit, makeup, and overall identity consistent with the reference image.
+Do not change the facial features or face shape.
+Do not add extra people.
+Do not distort the hands, fingers, face, eyes, or mouth.
+The overall result should feel like a real Korean music broadcast ending shot, natural and elegant, not exaggerated.</pre>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt('prompt3', this)">
+        <span>📋</span> 프롬프트 복사하기
+      </button>
+      <div class="note">
+        <strong>💡 사용 방법:</strong> ① 먼저 프롬프트 1 또는 2로 입덕직캠 이미지를 만드세요 → ② 생성된 이미지와 이 프롬프트를 <strong>Kling AI</strong>에 함께 주면 움직이는 영상이 완성돼요!<br><br>
+        <strong>🔗 추천 영상 AI:</strong> Kling AI · Seedance 2.0 · Grok
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    원본 프롬프트 출처: @pyona_ai (리멤버 커넥트)<br>
+    챗GPT에 사진 + 프롬프트를 함께 전달하세요 📸✨
+  </footer>
+
+</div>
+
+<script>
+function copyPrompt(id, btn) {
+  const text = document.getElementById(id).innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const orig = btn.innerHTML;
+    btn.innerHTML = '<span>✅</span> 복사 완료!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.innerHTML = orig;
+      btn.classList.remove('copied');
+    }, 2000);
+  }).catch(() => {
+    // fallback
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    btn.innerHTML = '<span>✅</span> 복사 완료!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.innerHTML = '<span>📋</span> 프롬프트 복사하기';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+</script>
+</body>
+</html>
